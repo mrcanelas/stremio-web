@@ -40,7 +40,7 @@ module.exports = (env, argv) => ({
     devtool: argv.mode === 'production' ? 'source-map' : 'eval-source-map',
     entry: {
         main: './src/index.js',
-        worker: '@stremio/stremio-core-web/worker'
+        worker: ['./src/core/previewWorker.js', '@stremio/stremio-core-web/worker']
     },
     output: {
         path: path.join(__dirname, 'build'),
